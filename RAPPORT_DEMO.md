@@ -6,12 +6,12 @@ Ce rapport contient les étapes pas-à-pas et les requêtes (JSON et XML) pour r
 
 ---
 
-## 🌐 PARTIE 1 — BACKEND REST (Port 8080)
+## 🌐 PARTIE 1 — BACKEND REST (Déployé sur Render)
 
 ### 🔐 1.1 — Authentification
 
 #### ✅ Déjà testé — Inscription
-`POST http://localhost:8080/api/auth/register`
+`POST https://rest-backend-dob5.onrender.com/api/auth/register`
 ```json
 {
   "username": "professeur",
@@ -24,7 +24,7 @@ Ce rapport contient les étapes pas-à-pas et les requêtes (JSON et XML) pour r
 ---
 
 #### ✅ Déjà testé — Connexion (Login)
-`POST http://localhost:8080/api/auth/login`
+`POST https://rest-backend-dob5.onrender.com/api/auth/login`
 ```json
 {
   "username": "professeur",
@@ -42,7 +42,7 @@ Ce rapport contient les étapes pas-à-pas et les requêtes (JSON et XML) pour r
 > - `Content-Type` : `application/json`
 
 #### ✅ Déjà testé — Créer une ressource
-`POST http://localhost:8080/api/resources`
+`POST https://rest-backend-dob5.onrender.com/api/resources`
 ```json
 {
   "title": "Cours Architecture Logicielle",
@@ -54,7 +54,7 @@ Ce rapport contient les étapes pas-à-pas et les requêtes (JSON et XML) pour r
 ---
 
 #### 📋 Lister toutes mes ressources
-`GET http://localhost:8080/api/resources`
+`GET https://rest-backend-dob5.onrender.com/api/resources`
 
 *(Pas de body. Un ADMIN voit toutes les ressources, un USER ne voit que les siennes.)*
 
@@ -63,7 +63,7 @@ Ce rapport contient les étapes pas-à-pas et les requêtes (JSON et XML) pour r
 ---
 
 #### 🔍 Obtenir une ressource par ID
-`GET http://localhost:8080/api/resources/<ID>`
+`GET https://rest-backend-dob5.onrender.com/api/resources/<ID>`
 
 *Remplacez `<ID>` par l'UUID de la ressource.*
 
@@ -72,7 +72,7 @@ Ce rapport contient les étapes pas-à-pas et les requêtes (JSON et XML) pour r
 ---
 
 #### ✏️ Modifier une ressource
-`PUT http://localhost:8080/api/resources/<ID>`
+`PUT https://rest-backend-dob5.onrender.com/api/resources/<ID>`
 ```json
 {
   "title": "Cours Architecture - Mis à jour",
@@ -84,7 +84,7 @@ Ce rapport contient les étapes pas-à-pas et les requêtes (JSON et XML) pour r
 ---
 
 #### 🗑️ Supprimer une ressource
-`DELETE http://localhost:8080/api/resources/<ID>`
+`DELETE https://rest-backend-dob5.onrender.com/api/resources/<ID>`
 
 *(Pas de body.)*
 
@@ -93,7 +93,7 @@ Ce rapport contient les étapes pas-à-pas et les requêtes (JSON et XML) pour r
 ---
 
 #### 📎 Uploader un fichier sur une ressource
-`POST http://localhost:8080/api/resources/<ID>/upload`
+`POST https://rest-backend-dob5.onrender.com/api/resources/<ID>/upload`
 
 > **⚠️ Changement de Content-Type pour cet endpoint !**
 > Dans Postman, onglet **Body** → sélectionnez **form-data** :
@@ -104,7 +104,7 @@ Ce rapport contient les étapes pas-à-pas et les requêtes (JSON et XML) pour r
 ---
 
 #### 📥 Télécharger un fichier (Public — Sans token)
-`GET http://localhost:8080/api/files/<nom-du-fichier>`
+`GET https://rest-backend-dob5.onrender.com/api/files/<nom-du-fichier>`
 
 *Le `nom-du-fichier` se trouve dans le champ `fileUrl` retourné lors de l'upload.*
 
@@ -120,21 +120,21 @@ Ce rapport contient les étapes pas-à-pas et les requêtes (JSON et XML) pour r
 > - `Authorization` : `Bearer <TOKEN_ADMIN>`
 
 #### 👥 Lister tous les utilisateurs
-`GET http://localhost:8080/api/admin/users`
+`GET https://rest-backend-dob5.onrender.com/api/admin/users`
 
 *Réponse attendue : 200 OK — Tableau de tous les utilisateurs inscrits.*
 
 ---
 
 #### 👤 Obtenir un utilisateur par ID
-`GET http://localhost:8080/api/admin/users/<ID_USER>`
+`GET https://rest-backend-dob5.onrender.com/api/admin/users/<ID_USER>`
 
 *Réponse attendue : 200 OK — Détails de l'utilisateur.*
 
 ---
 
 #### 🔑 Changer le rôle d'un utilisateur (Promouvoir en ADMIN)
-`PUT http://localhost:8080/api/admin/users/<ID_USER>/role?role=ROLE_ADMIN`
+`PUT https://rest-backend-dob5.onrender.com/api/admin/users/<ID_USER>/role?role=ROLE_ADMIN`
 
 > Dans Postman, onglet **Params** → Key: `role`, Value: `ROLE_ADMIN`
 > *(Pas de body JSON nécessaire.)*
@@ -146,7 +146,7 @@ Ce rapport contient les étapes pas-à-pas et les requêtes (JSON et XML) pour r
 ---
 
 #### ❌ Supprimer un utilisateur
-`DELETE http://localhost:8080/api/admin/users/<ID_USER>`
+`DELETE https://rest-backend-dob5.onrender.com/api/admin/users/<ID_USER>`
 
 *Réponse attendue : 200 OK — "Utilisateur supprimé."*
 
